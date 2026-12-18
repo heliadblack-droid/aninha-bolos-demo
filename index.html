@@ -17,9 +17,9 @@
 <label>Mini brownie — R$ 4 cada <span class="note">(mínimo 20, opcional)</span></label><input type="number" id="brownie" min="0" step="10" value="0"></section>
 
 <section><h2>3. Resumo do pedido</h2><div class="summary" id="resumo"></div><p class="note">Valor estimado da base. Recheio especial, topper, entrega e acréscimo do cartão são confirmados pela Aninha antes de fechar. Pagamento: Pix, dinheiro ou cartão de crédito com acréscimo.</p></section>
-</main><footer>Aninha Bolos · Vila de Itapemirim/ES<br>Demonstração criada para apresentação — nenhum pedido é enviado por esta página.</footer>
-<div class="bar"><b id="barTotal">R$ 0</b><button class="btn primary" id="send">Ver pedido para WhatsApp</button></div>
-<dialog id="dlg"><h2>Pedido pronto</h2><p class="hint">Na versão final, este texto cai direto no WhatsApp da Aninha. Nesta demonstração, nada é enviado.</p><pre id="msg"></pre><div class="cta"><button class="btn primary" id="copy">Copiar pedido</button><button class="btn ghost" onclick="dlg.close()">Voltar</button></div></dialog>
+</main><footer>Aninha Bolos · Vila de Itapemirim/ES<br>Demonstração criada para apresentação.</footer>
+<div class="bar"><b id="barTotal">R$ 0</b><button class="btn primary" id="send">Revisar pedido e enviar pelo WhatsApp</button></div>
+<dialog id="dlg"><h2>Revisar pedido</h2><p class="hint">Confira tudo. Ao tocar em enviar, o pedido abre pronto no WhatsApp da Aninha.</p><pre id="msg"></pre><div class="cta"><a class="btn primary" id="wa" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button class="btn ghost" id="copy">Copiar pedido</button><button class="btn ghost" onclick="dlg.close()">Voltar</button></div></dialog>
 <script>
 const sizes=[{n:'PP',cm:10,f:'até 8 fatias',c:85,a:95},{n:'P',cm:15,f:'13 a 15 fatias',c:145,a:155},{n:'M',cm:17,f:'até 20 fatias',c:160,a:175},{n:'G',cm:20,f:'até 30 fatias',c:195,a:215},{n:'GG',cm:22,f:'até 35 fatias',c:220,a:240},{n:'GG',cm:24,f:'até 40 fatias',c:240,a:260},{n:'GG',cm:25,f:'até 45 fatias',c:270,a:300},{n:'GG',cm:27,f:'até 50 fatias',c:330,a:350}];
 const massas=['Massa da casa','Chocolate','Red velvet'];
@@ -45,7 +45,7 @@ $('barTotal').textContent=money(total)}
 $('brownie').addEventListener('change',()=>{let v=+$('brownie').value||0;if(v>0&&v<20)$('brownie').value=20;update()});
 $('send').onclick=()=>{if(!$('data').value||$('data').value<$('data').min){alert('Escolha uma data com pelo menos 5 dias de antecedência.');$('data').focus();return}const s=sizes[sel.size],{total,br}=calc(),dt=$('docTipo').value;const data=$('data').value?new Date($('data').value+'T12:00').toLocaleDateString('pt-BR'):'a definir';
 $('msg').textContent=`Olá, Aninha! Quero encomendar um bolo 🎂\n\nTamanho: ${s.cm} cm (${s.f})\nAcabamento: ${sel.finish}\nMassa: ${sel.massa}\nRecheios: ${[...sel.rec].join(', ')||'a escolher'}${$('especial').value?'\nRecheio especial: '+$('especial').value:''}\nData da festa: ${data}${$('tema').value?'\nNome/tema: '+$('tema').value:''}${$('topper').checked?'\nTopper: sim (valor a confirmar)':''}${dt?`\nDocinhos ${dt}: ${$('docQtd').value} unidades`:''}${br?`\nMini brownie: ${br} unidades`:''}\n\nValor estimado: ${money(total)}\nEntrada de 50%: ${money(total/2)}\n\nPode confirmar disponibilidade e o valor final?`;
-$('dlg').showModal()};
+$('wa').href='https://wa.me/5528992725170?text='+encodeURIComponent($('msg').textContent);$('dlg').showModal()};
 $('copy').onclick=async()=>{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copiado ✓'};
 update();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
